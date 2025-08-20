@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Servicios EPM</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #004080;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .servicio {
+      margin-bottom: 30px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #aaa;
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      background: #004080;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0066cc;
+    }
+    .resultado {
+      margin-top: 15px;
+      padding: 10px;
+      background: #eaf4ff;
+      border-radius: 8px;
+    }
+    .total {
+      font-size: 20px;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 20px;
+      color: #004080;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Calculadora de Servicios EPM</h1>
+
+    <!-- ACUEDUCTO -->
+    <div class="servicio" id="acueducto">
+      <h2>Acueducto</h2>
+      <label>Lectura Actual:</label>
+      <input type="number" id="acu_actual">
+      <label>Lectura Anterior:</label>
+      <input type="number" id="acu_anterior">
+      <div class="resultado" id="acu_res"></div>
+    </div>
+
+    <!-- ENERGÍA -->
+    <div class="servicio" id="energia">
+      <h2>Energía</h2>
+      <label>Lectura Actual:</label>
+      <input type="number" id="ene_actual">
+      <label>Lectura Anterior:</label>
+      <input type="number" id="ene_anterior">
+      <div class="resultado" id="ene_res"></div>
+    </div>
+
+    <!-- GAS -->
+    <div class="servicio" id="gas">
+      <h2>Gas</h2>
+      <label>Lectura Actual:</label>
+      <input type="number" id="gas_actual">
+      <label>Lectura Anterior:</label>
+      <input type="number" id="gas_anterior">
+      <div class="resultado" id="gas_res"></div>
+    </div>
+
+    <button onclick="calcular()">Calcular Servicios</button>
+    <div class="total" id="total_general"></div>
+  </div>
+
+  <script>
+    function calcular() {
+      // Valores de referencia
+      const costoAcu = 4687.36;
+      const subAcu = 28075.28;
+      const costoAlc = 3587.61;
+      const subAlc = 20784.13;
+      const costoEne = 919.84;
+      const subEne = 56546.18;
+      const costoGas = 3255.24;
+      const subGas = 30517.65;
+      const constEne = 1;
+      const constGas = 0.845;
+
+      // Acueducto
+      let acuAct = parseFloat(document.getElementById('acu_actual').value) || 0;
+      let acuAnt = parseFloat(document.getElementById('acu_anterior').value) || 0;
+      let acuConsumo = (acuAct - acuAnt) * 1000; 
+      let acuValor = acuConsumo * costoAcu;
+      let acuTotal = acuValor - subAcu;
+      let alcValor = acuConsumo * costoAlc;
+      let alcTotal = alcValor - subAlc;
+      document.getElementById("acu_res").innerHTML = `Consumo: ${acuConsumo.toFixed(2)} L<br>Valor Consumo: $${acuValor.toFixed(2)}<br>Total Acueducto: $${acuTotal.toFixed(2)}<br>Total Alcantarillado: $${alcTotal.toFixed(2)}`;
+
+      // Energía
+      let eneAct = parseFloat(document.getElementById('ene_actual').value) || 0;
+      let eneAnt = parseFloat(document.getElementById('ene_anterior').value) || 0;
+      let eneConsumo = (eneAct - eneAnt) * constEne;
+      let eneValor = eneConsumo * costoEne;
+      let eneTotal = eneValor - subEne;
+      document.getElementById("ene_res").innerHTML = `Consumo: ${eneConsumo} Kwh<br>Valor Consumo: $${eneValor.toFixed(2)}<br>Total Energía: $${eneTotal.toFixed(2)}`;
+
+      // Gas
+      let gasAct = parseFloat(document.getElementById('gas_actual').value) || 0;
+      let gasAnt = parseFloat(document.getElementById('gas_anterior').value) || 0;
+      let gasConsumo = (gasAct - gasAnt) * constGas;
+      let gasValor = gasConsumo * costoGas;
+      let gasTotal = gasValor - subGas;
+      document.getElementById("gas_res").innerHTML = `Consumo: ${gasConsumo.toFixed(2)} m3<br>Valor Consumo: $${gasValor.toFixed(2)}<br>Total Gas: $${gasTotal.toFixed(2)}`;
+
+      // Total General
+      let totalGeneral = acuTotal + alcTotal + eneTotal + gasTotal;
+      document.getElementById("total_general").innerHTML = `TOTAL A PAGAR: $${totalGeneral.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>
